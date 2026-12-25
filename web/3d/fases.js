@@ -1,6 +1,6 @@
 // A campanha: mundos, fases e o que cada uma apresenta. A densidade "dens" é calibrada por robôs (tools/3d/calibra.mjs).
 import { MAPAS } from './mapas.js';
-import { DIF } from './dif.js';
+import { DIF, DUPLA } from './dif.js';
 const f = (nome, mapa, ondas, tropa, traz, intro, chefe) => ({ nome, mapa, ondas, tropa, traz, intro, chefe });
 export const MUNDOS = [
   { id: 'reino', nome: 'O Reino', mec: null, fases: [
@@ -55,4 +55,5 @@ export function ondas(w, i, dens = 1) {
   }
   return O;
 }
-export function carrega(w, i, d) { const q = d ?? DIF[w * 6 + i] ?? 1, dens = Math.min(1.8, .75 + q * .35), folga = q; const F = MUNDOS[w].fases[i], m = MAPAS[F.mapa]; return { w, i, n: w * 6 + i, ...F, mec: MUNDOS[w].mec, cam: m.cam, lug: m.lug, mae: m.cam[0].at(-1), on: ondas(w, i, dens), dens, dif: +folga.toFixed(3), torres: TORRES_ATE(w * 6 + i) }; }
+// dupla: os dois magos, quando são dois
+export function carrega(w, i, d, dupla) { const n = w * 6 + i, q = d ?? (dupla ? DUPLA[[...dupla].sort().join('_')]?.[n] ?? Math.min(...Object.values(DUPLA).map(L => L[n])) : DIF[n]) ?? 1, dens = dupla ? Math.min(2.3, (.75 + q * .35) * 1.35) : Math.min(1.8, .75 + q * .35), folga = q; const F = MUNDOS[w].fases[i], m = MAPAS[F.mapa]; return { w, i, n: w * 6 + i, ...F, mec: MUNDOS[w].mec, cam: m.cam, lug: m.lug, mae: m.cam[0].at(-1), on: ondas(w, i, dens), dens, dif: +folga.toFixed(3), torres: TORRES_ATE(w * 6 + i) }; }

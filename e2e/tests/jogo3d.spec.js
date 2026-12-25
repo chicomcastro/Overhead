@@ -1,0 +1,107 @@
+// Overhead 3D no navegador: aula, enquadramento, botões, música e dupla. As regras são testadas à parte, em tools/3d/teste.mjs.
+import { test, expect } from "@playwright/test";
+
+test.use({ launchOptions: { executablePath: process.env.CHROMIUM || undefined, args: ["--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--autoplay-policy=no-user-gesture-required"] } });
+
+async function abre(page, { iphone = false } = {}) {
+  const erros = [];
+  page.on("pageerror", (e) => erros.push(e.message));
+  await page.addInitScript((iphone) => {
+    window.__parar = 1; // o teste conduz o tempo
+    // no iPhone o volume de <audio> é fixo em 1
+    if (iphone) Object.defineProperty(HTMLMediaElement.prototype, "volume", { get: () => 1, set() {} });
+  }, iphone);
+  if (process.env.THREE_LOCAL) await page.route("**/three@0.170.0/**", (r) => r.fulfill({ path: process.env.THREE_LOCAL }));
+  await page.route("**/fonts.g*/**", (r) => r.abort());
+  await page.goto("/3d/index.html");
+  await expect(page.locator("#jogar")).toBeEnabled({ timeout: 60_000 });
+  return erros;
+}
+const toca = (page, isMobile, x, y) => (isMobile ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
+const veterano = (page) => page.evaluate(() => { const J = __jogo; J.P.tudo = true; J.vaiMapa(); J.desenha(0.03); });
+
+test("quem nunca jogou aprende tocando só onde a luz mostra", async ({ page, isMobile }) => {
+  const erros = await abre(page);
+  await page.locator("#jogar").click();
+  const passos = new Set();
+  let fim = null;
+  for (let v = 0; v < 700 && !fim; v++) {
+    const e = await page.evaluate(() => {
+      const J = __jogo;
+      for (let i = 0; i < 6; i++) J.vive(1 / 30);
+      J.desenha(1 / 30);
+      if (!J.aula) return { fim: { modo: J.modo, vidas: J.g.vidas, saltos: J.g.saltos, torres: J.g.torres.length } };
+      const f = document.getElementById("aFuro").getBoundingClientRect();
+      return { preso: J.aula.preso && !document.getElementById("aula").hidden, passo: J.aula.passo, total: J.aula.total, x: f.x + f.width / 2, y: f.y + f.height / 2 };
+    });
+    if (e.fim) { fim = e.fim; break; }
+    if (e.preso) { passos.add(e.passo); await toca(page, isMobile, e.x, e.y); }
+  }
+  expect(fim, "a aula não terminou; passos vistos: " + [...passos]).toBeTruthy();
+  expect(passos.size).toBe(10);
+  expect(fim.saltos).toBeGreaterThanOrEqual(2);
+  expect(fim.vidas).toBeGreaterThanOrEqual(8);
+  expect(erros).toEqual([]);
+});
+
+test("as 24 fases começam com torre-mãe e bruxo à vista, e o bruxo na frente dela", async ({ page }) => {
+  await abre(page);
+  await veterano(page);
+  const ruins = await page.evaluate(() => {
+    const J = __jogo, R = [], W = innerWidth, H = innerHeight;
+    for (let n = 0; n < 24; n++) {
+      J.inicia(n); J.desenha(0.03);
+      const [mx, mz] = J.g.F.mae, a = J.tela.giro + 0.45, m = J.naTela(mx, 0, mz), b = J.naTela(mx + Math.sin(a) * 2.5, 0.9, mz + Math.cos(a) * 2.5);
+      const dentro = ([x, y]) => x > 0 && x < W && y > 50 && y < H - 60;
+      if (!dentro(m) || !dentro(b)) R.push(`${n}: fora da tela`);
+      if (b[1] <= m[1]) R.push(`${n}: bruxo atrás da torre`);
+      const reto = Math.abs(Math.sin(2 * J.tela.giro)); if (reto < 0.6) R.push(`${n}: câmera reta`);
+      for (const [x, z] of J.g.F.lug) { const p = J.naTela(x, 0.2, z); if (p[0] < 0 || p[0] > W || p[1] < 50 || p[1] > H - 60) R.push(`${n}: lugar de torre fora`); }
+    }
+    return R;
+  });
+  expect(ruins).toEqual([]);
+});
+
+test("botões cabem na tela, não se cobrem e têm tamanho de dedo", async ({ page }) => {
+  await abre(page);
+  await veterano(page);
+  const confere = (onde) => page.evaluate((onde) => {
+    const B = [...document.querySelectorAll("button")].filter((b) => b.offsetWidth && !b.closest("#capa")).map((b) => ({ id: b.id || b.textContent || b.className, r: b.getBoundingClientRect() })), R = [];
+    for (const { id, r } of B) { if (r.left < 0 || r.right > innerWidth + 1 || r.top < 0 || r.bottom > innerHeight + 1) R.push(`${onde}: ${id} sai da tela`); if (r.width < 44 || r.height < 44) R.push(`${onde}: ${id} pequeno (${r.width | 0}x${r.height | 0})`); }
+    B.forEach((a, i) => B.slice(i + 1).forEach((b) => { if (a.r.left < b.r.right - 2 && b.r.left < a.r.right - 2 && a.r.top < b.r.bottom - 2 && b.r.top < a.r.bottom - 2) R.push(`${onde}: ${a.id} cobre ${b.id}`); }));
+    return R;
+  }, onde);
+  expect(await confere("mapa")).toEqual([]);
+  // última fase: todas as seis torres na loja
+  await page.evaluate(() => { const J = __jogo; J.inicia(23); J.cur[0].lugar = 0; J.desenha(0.03); });
+  expect(await confere("partida")).toEqual([]);
+});
+
+for (const iphone of [false, true])
+  test(`uma música por vez${iphone ? " no iPhone, onde o volume não muda" : ""}`, async ({ page }) => {
+    await abre(page, { iphone });
+    const vai = (f) => page.evaluate(async (f) => { const J = __jogo; if (f === "mapa") J.vaiMapa(); else J.inicia(f); await new Promise((r) => setTimeout(r, 400)); return J.tocando(); }, f);
+    await page.evaluate(() => { __jogo.P.tudo = true; });
+    expect(await vai("mapa")).toEqual(["menu"]);
+    expect(await vai(3)).toEqual(["musica"]);
+    expect(await vai("mapa")).toEqual(["menu"]);
+    expect(await vai(4)).toEqual(["musica"]);
+  });
+
+test("dupla no mesmo aparelho: cada um ergue e salta com o seu mago", async ({ page, isMobile }) => {
+  test.skip(isMobile, "no celular a dupla precisa de controle");
+  await abre(page);
+  await veterano(page);
+  await page.locator("#bCoop").click();
+  await expect(page.locator("#fCorpo")).toContainText("Chama um amigo");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#fCorpo")).toContainText("Jogador 2 na área");
+  const r = await page.evaluate(() => {
+    const J = __jogo; J.inicia(3); J.g.almas = 100; const L = J.g.F.lug.map((_, i) => i);
+    const a = J.comando(0, { a: "construir", tipo: "trevas", lugar: L[0] }), b = J.comando(1, { a: "construir", tipo: "gelo", lugar: L[1] });
+    J.comando(0, { a: "saltar", id: J.g.torres[1].id }); J.comando(1, { a: "saltar", id: J.g.torres[2].id }); for (let i = 0; i < 60; i++) J.andar(1 / 60);
+    return { a, b, magos: J.g.magos.map((m) => J.g.torres.indexOf(m.torre)) };
+  });
+  expect(r).toEqual({ a: true, b: true, magos: [1, 2] });
+});

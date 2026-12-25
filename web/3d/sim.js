@@ -26,7 +26,7 @@ export const RUNAS = {
   brasa: { nome: 'Brasa', pede: 6, txt: 'Depois do BUM, sobra um restinho.' },
   eco: { nome: 'Eco', pede: 7, txt: 'A torre vizinha explode junto.' },
 };
-export const R = { vidas: 10, almas: 30, recarga: 11, viagem: .45, espera: 1.4, raio: 4.6, presenca: 1.8, contraEscudo: .2, pausa: 11, nivelMax: 3, dtMago: 15, cdMago: .6, alcanceMago: 6.2, minimo: .35, cdPoder: 18, hpOnda: 1.1, hpDupla: 1.22, nevoa: .6, aviso: 3.5, mare: 32 };
+export const R = { vidas: 10, almas: 30, recarga: 11, viagem: .45, espera: 1.4, raio: 4.6, presenca: 1.8, contraEscudo: .2, calor: 3.6, pausa: 11, nivelMax: 3, dtMago: 15, cdMago: .6, alcanceMago: 6.2, minimo: .35, cdPoder: 18, hpOnda: 1.1, nevoa: .6, aviso: 3.5, mare: 32 };
 const dd = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), lin = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
 export const custoNivel = t => Math.round(TORRES[t.tipo].custo * (t.nivel === 1 ? 1.4 : 2.4));
 const medidas = new Map();
@@ -64,7 +64,7 @@ function fere(g, k, v, quem, ignora) { if (k.morto) return; if (k.escudo && !ign
   if (k.hp <= 0) { k.morto = 1; g.almas += k.almas * (quem === 'chegada' && g.quem && tem(g.quem, 'colheita') ? 2 : 1); g.ev.push({ e: 'morreu', k }); } }
 const congela = (k, s) => { if (!TROPA[k.tipo].firme) k.gelo = Math.max(k.gelo, TROPA[k.tipo].chefe ? s * .4 : s); };
 const quebra = (g, k) => { if (k.escudo) { k.escudo = 0; k.volta = k.tipo === 'paladino' ? 8 : 0; g.ev.push({ e: 'escudo', k }); } };
-function nasce(g, tipo, p, s) { const K = TROPA[tipo], hp = K.hp * (K.chefe ? .55 + g.F.dif * .45 : g.F.dif) * R.hpOnda ** (g.onda - 1) * (g.magos.length > 1 ? R.hpDupla : 1); const k = { id: g.id++, tipo, p, s, hp, max: hp, voa: K.voa || 0, almas: K.almas * (g.valor || 1), escudo: K.escudo || 0, gelo: 0, lento: 0, fogo: 0, fdps: 0, peste: 0, pt: 0, volta: 0, passo: 0, chamou: 0, rel: 7, cantou: -1 }; at(g.F, k, s, k); g.cav.push(k); return k; }
+function nasce(g, tipo, p, s) { const K = TROPA[tipo], hp = K.hp * (K.chefe ? .55 + g.F.dif * .45 : g.F.dif) * R.hpOnda ** (g.onda - 1); const k = { id: g.id++, tipo, p, s, hp, max: hp, voa: K.voa || 0, almas: K.almas * (g.valor || 1), escudo: K.escudo || 0, gelo: 0, lento: 0, fogo: 0, fdps: 0, peste: 0, pt: 0, volta: 0, passo: 0, chamou: 0, rel: 7, cantou: -1 }; at(g.F, k, s, k); g.cav.push(k); return k; }
 function explode(g, M, t, c, eco) {
   const meu = MAGOS[M.tipo].el.includes(t.tipo) ? 1.2 : 1, f = c * (1 + .45 * (t.nivel - 1)) * meu * 1.04 ** g.onda, raio = t.tipo === 'raio' ? R.raio + 1.6 : R.raio; let n = 0; g.quem = M;
   for (const k of [...g.cav]) if (!k.morto && dd(k, t) < raio) { n++; quebra(g, k); const T = t.tipo;
@@ -107,7 +107,7 @@ export function passo(g, dt) {
   for (const M of g.magos) { M.esp -= dt; M.poder = Math.max(0, M.poder - dt); if (M.indo) { if ((M.tv -= dt) <= 0) chegar(g, M); continue; } M.cd -= dt; if (M.alvo && (M.alvo.morto || dd(M.alvo, M.torre) > R.alcanceMago)) M.alvo = null;
     const k = M.mira = M.alvo || alvo(M.torre, R.alcanceMago); if (k && M.cd <= 0) { M.cd = R.cdMago; g.tiros.push({ id: g.id++, x: M.torre.x, z: M.torre.z, y: 3.6, k, dano: R.dtMago * 1.05 ** g.onda, q: 'mago', tipo: M.tipo, m: M.i }); g.ev.push({ e: 'tiro', q: 'mago' }); } }
   const calor = g.cav.find(k => k.tipo === 'chamas' && !k.morto);
-  for (const t of g.torres) { if (t.mae) continue; const eu = aqui(g, t), T = TORRES[t.tipo]; t.agua = g.cheia && baixa(g, t) && !eu; t.quente = !!calor && dd(calor, t) < 5.5 && !eu; if (t.off > 0) { t.off = Math.max(0, t.off - dt); t.mira = null; continue; } if (!eu && !t.quente) t.carga = Math.min(1, t.carga + dt / R.recarga); if (t.agua || t.quente) { t.mira = null; continue; }
+  for (const t of g.torres) { if (t.mae) continue; const eu = aqui(g, t), T = TORRES[t.tipo]; t.agua = g.cheia && baixa(g, t) && !eu; t.quente = !!calor && dd(calor, t) < R.calor && !eu; if (t.off > 0) { t.off = Math.max(0, t.off - dt); t.mira = null; continue; } if (!eu && !t.quente) t.carga = Math.min(1, t.carga + dt / R.recarga); if (t.agua || t.quente) { t.mira = null; continue; }
     if ((t.cd -= dt * (eu ? (tem(eu, 'vigilia') ? 3 : R.presenca) : 1)) <= 0) { const k = alvo(t, t.alcance * (g.nevoa[t.lugar] > 0 ? R.nevoa : 1)); t.mira = k; if (k) { t.cd = T.cd; g.tiros.push({ id: g.id++, x: t.x, z: t.z, y: 2.7, k, dano: T.dano * 1.55 ** (t.nivel - 1), q: 'torres', tipo: t.tipo, nv: t.nivel }); g.ev.push({ e: 'tiro', q: t.tipo }); } } }
   g.tiros = g.tiros.filter(b => { const k = b.k, T = b.q === 'torres' ? TORRES[b.tipo] : {}, dx = k.x - b.x, dz = k.z - b.z, dy = (k.voa ? 2.2 : .6) - b.y, d = Math.hypot(dx, dy, dz), v = 13 * dt; if (d > v) { b.x += dx / d * v; b.y += dy / d * v; b.z += dz / d * v; return true; }
     if (b.q === 'mago') g.quem = g.magos[b.m]; g.ev.push({ e: 'acertou', x: k.x, z: k.z, y: k.voa ? 2.2 : .7, tipo: b.tipo });

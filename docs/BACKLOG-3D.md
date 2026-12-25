@@ -35,3 +35,8 @@ Cópia da planilha "Overhead: backlog". Em **Validar**, está pronto e espera al
 | 29 | Medir onde as pessoas param | A fazer | Baixa | Base | Fase e onda de desistência registradas |
 | 30 | Inglês | A fazer | Baixa | Base | Jogo inteiro em dois idiomas |
 | 31 | Publicar no itch.io | A fazer | Baixa | Base | Página nova com vídeo curto |
+| 32 | Aula jogável para quem nunca jogou | Validar | Alta | Diversão | Alguém novo termina a fase 1 sem ajuda |
+| 33 | Celular: menos caminhos, câmera na diagonal | Validar | Alta | Arte | Dá para jogar com uma mão sem procurar botão |
+| 34 | Uma música por vez no iPhone | Validar | Alta | Base | Só a música da fase toca durante a fase |
+| 35 | Calibragem com novato e por par de magos | Validar | Alta | Diversão | A dupla sua tanto quanto quem joga só |
+| 36 | Testes de navegador do 3D | Feito | Alta | Base | Aula, telas, música e dupla rodam no CI |
