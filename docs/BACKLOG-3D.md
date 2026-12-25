@@ -5,7 +5,7 @@ Cópia da planilha "Overhead: backlog". Em **Validar**, está pronto e espera al
 | Nº | Item | Status | Prioridade | Frente | Pronto quando |
 |---|---|---|---|---|---|
 | 1 | Quatro mundos e 24 fases, com mapas do 2D | Validar | Alta | Campanha | Você joga uma fase de cada mundo e diz onde esfriou |
-| 2 | Dificuldade mais apertada que a v0.1 | Validar | Alta | Diversão | Você perde vidas de verdade a partir da quarta fase |
+| 2 | Dificuldade mais apertada que a v0.1 | Feito | Alta | Diversão | Você perde vidas de verdade a partir da quarta fase |
 | 3 | Co-op no mesmo PC: dois controles ou teclado dividido | Validar | Alta | Co-op | Dois controles reais testados no navegador |
 | 4 | Co-op em dois PCs, com código de sala | Validar | Alta | Co-op | Uma fase terminada em dois PCs reais |
 | 5 | Fluidez em PC comum e celular | Validar | Alta | Desempenho | 60 quadros por segundo no PC e 30 no celular |

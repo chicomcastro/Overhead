@@ -35,6 +35,14 @@ unity/             # projeto Unity original (legado, não usado pela versão web
 - **PWA** — service worker cacheia o app shell; atualizar `CACHE_VERSION` ao mudar assets.
 - **API de debug** — `window.__OVERHEAD` expõe hooks para os testes e2e.
 
+## Versão 3D
+
+- Código em `web/3d/`, em módulos ES sem build. three.js vem de CDN pelo importmap.
+- O merge na `master` publica no Pages (`/Overhead/3d/`). O artefato no Claude é publicado à mão, com os arquivos de `web/3d/`.
+- `sim.js` e `duelo.js` não desenham nem usam acaso (ADR-011). Mudou regra ou fase, rode `node tools/3d/teste.mjs`.
+- Pouco texto na tela: retrato e ícone antes de frase (ADR-013).
+- Backlog em `docs/BACKLOG-3D.md`, cópia da planilha.
+
 ## Testes
 
 ```bash
