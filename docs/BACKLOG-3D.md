@@ -9,7 +9,7 @@ Cópia da planilha "Overhead: backlog". Em **Validar**, está pronto e espera al
 | 3 | Co-op no mesmo PC: dois controles ou teclado dividido | Validar | Alta | Co-op | Dois controles reais testados no navegador |
 | 4 | Co-op em dois PCs, com código de sala | Validar | Alta | Co-op | Uma fase terminada em dois PCs reais |
 | 5 | Fluidez em PC comum e celular | Validar | Alta | Desempenho | 60 quadros por segundo no PC e 30 no celular |
-| 6 | O duelo final entre os magos | Validar | Alta | Co-op | Uma melhor de três entre amigos, com revanche pedida |
+| 6 | O duelo final entre os magos | Validar | Alta | Co-op | Dois amigos duelam e pedem revanche |
 | 7 | Interface com retratos e pouco texto | Validar | Alta | Arte | Alguém novo passa da primeira fase sem ajuda |
 | 8 | Mapa da campanha com o bruxo saltando entre as fases | Feito | Alta | Campanha | Dá para escolher a fase e ver estrelas |
 | 9 | Novidade em cada fase: torre, inimigo ou mecânica | Feito | Alta | Campanha | Quase toda fase apresenta algo |

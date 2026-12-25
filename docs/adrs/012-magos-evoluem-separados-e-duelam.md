@@ -14,4 +14,4 @@ A experiência de cada mago depende da parte do dano que ele mesmo causou. Cada 
 ## Consequências
 
 - Em dupla, cada um ergue a torre comum (Trevas) e as do próprio elemento, então a combinação de magos importa.
-- Entre robôs iguais, os três magos vencem entre 35% e 65% dos duelos. Nível e runas ajudam bastante: nível 7 contra 1 vence cerca de 85%.
+- Entre robôs iguais, os três magos vencem entre 35% e 65% dos duelos. Nível e runas ajudam bastante: nível 7 contra 1 vence pouco mais de 80%.
