@@ -9,6 +9,7 @@ Tower defense game — you are the Wizard. Defend your tower from waves of knigh
 ## Play
 
 - **Web demo:** play directly at [chicomcastro.github.io/Overhead](https://chicomcastro.github.io/Overhead/) — works on desktop and mobile, installable as PWA, playable offline.
+- **Versão 3D (em construção):** [`web/3d/`](web/3d/), com campanha, co-op para dois e o duelo dos magos.
 - **Download:** available on [itch.io](https://chicomcastro.itch.io/overhead).
 
 ## About

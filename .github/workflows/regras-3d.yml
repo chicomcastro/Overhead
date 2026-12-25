@@ -1,0 +1,21 @@
+name: Regras do 3D
+
+on:
+  pull_request:
+    paths: ["web/3d/**", "tools/3d/**", ".github/workflows/regras-3d.yml"]
+  push:
+    branches: [master]
+    paths: ["web/3d/**", "tools/3d/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  regras:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/3d/teste.mjs

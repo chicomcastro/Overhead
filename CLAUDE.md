@@ -16,6 +16,8 @@ web/
   icon.svg         # ícone PWA
   service-worker.js
   manifest.webmanifest
+web/3d/            # versão 3D (three.js, sem build), ver web/3d/README.md
+tools/3d/          # robôs, calibragem e conversão de modelos do 3D
 e2e/               # testes Playwright (desktop + mobile)
 docs/
   BACKLOG.md       # fonte de verdade do backlog (sem issues no GH)

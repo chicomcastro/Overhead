@@ -1,0 +1,4 @@
+import fs from 'fs'; import { jogar } from './robo.mjs'; import { MUNDOS } from '../../web/3d/fases.js'; import { DIF } from '../../web/3d/dif.js'; const so = process.argv.slice(2).map(Number);
+const N = so.length ? 16 : 8, alvo = n => [9, 8.5, 7.5][n] ?? 6.8 - n * .07, D = []; const med = (w, i, d) => { let s = 0; for (let k = 1; k <= N; k++) s += jogar(w, i, { seed: k, dif: d }).vid; return s / N; };
+for (let w = 0; w < 4; w++) for (let i = 0; i < 6; i++) { if (so.length && !so.includes(w * 6 + i)) { D.push(DIF[w * 6 + i]); continue; } let a = .6, b = 3; for (let k = 0; k < 7; k++) { const m = Math.sqrt(a * b); med(w, i, m) > alvo(w * 6 + i) ? a = m : b = m; } D.push(+Math.sqrt(a * b).toFixed(3)); console.log(MUNDOS[w].fases[i].nome, D.at(-1)); }
+fs.writeFileSync(new URL('../../web/3d/dif.js', import.meta.url), '// Densidade de cavaleiros por fase, medida por tools/3d/calibra.mjs\nexport const DIF = ' + JSON.stringify(D) + ';\n');
