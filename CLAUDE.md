@@ -16,6 +16,8 @@ web/
   icon.svg         # ícone PWA
   service-worker.js
   manifest.webmanifest
+web/3d/            # versão 3D (three.js, sem build), ver web/3d/README.md
+tools/3d/          # robôs, calibragem e conversão de modelos do 3D
 e2e/               # testes Playwright (desktop + mobile)
 docs/
   BACKLOG.md       # fonte de verdade do backlog (sem issues no GH)
@@ -32,6 +34,14 @@ unity/             # projeto Unity original (legado, não usado pela versão web
 - **Sem dependências de runtime** — Web Audio API para sons, canvas 2D para render.
 - **PWA** — service worker cacheia o app shell; atualizar `CACHE_VERSION` ao mudar assets.
 - **API de debug** — `window.__OVERHEAD` expõe hooks para os testes e2e.
+
+## Versão 3D
+
+- Código em `web/3d/`, em módulos ES sem build. three.js vem de CDN pelo importmap.
+- O merge na `master` publica no Pages (`/Overhead/3d/`). O artefato no Claude é publicado à mão, com os arquivos de `web/3d/`.
+- `sim.js` e `duelo.js` não desenham nem usam acaso (ADR-011). Mudou regra ou fase, rode `node tools/3d/teste.mjs`.
+- Pouco texto na tela: retrato e ícone antes de frase (ADR-013).
+- Backlog em `docs/BACKLOG-3D.md`, cópia da planilha.
 
 ## Testes
 

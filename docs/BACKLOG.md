@@ -27,6 +27,7 @@ remasterização web em [`web/`](web/). Atualize ao concluir cada item.
 | #19 | Rebalanceamento | Curva de HP suavizada (1.16→1.14) e diferenciada por dificuldade (hpRamp), teto de dano maior (maxLevel 4→6), globais melhores, inimigos especiais mais cedo. + ferramenta de simulação `e2e/tools` (`npm run balance`). |
 | #20 | Lobby mobile | Hierarquia clara no menu: destaque em título → dificuldade → Jogar; mapa/áudio/modo infinito recolhidos em ⚙ Opções e passos em ❓ Como jogar; leaderboard vazio não polui. |
 | #21 | Shell nativo (mobile) | Splash de abertura, lobby tela cheia com lista de ações, bottom sheets (Opções/Como jogar/Bestiário/Pausa), safe-area insets, animações e feedback de toque. Só no mobile; desktop intacto. |
+| #48 | Overhead 3D | Versão 3D em `web/3d/`, com campanha, co-op local e duelo. Backlog próprio em [`BACKLOG-3D.md`](BACKLOG-3D.md). |
 
 ## 🎚️ Balanceamento (alvos, PR #19)
 
