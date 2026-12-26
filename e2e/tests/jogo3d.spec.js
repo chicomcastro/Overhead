@@ -20,6 +20,20 @@ async function abre(page, { iphone = false } = {}) {
 const toca = (page, isMobile, x, y) => (isMobile ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
 const veterano = (page) => page.evaluate(() => { const J = __jogo; J.P.tudo = true; J.vaiMapa(); J.desenha(0.03); });
 
+test("capa mostra o bruxo e a torre, sem nada por cima", async ({ page }) => {
+  const erros = await abre(page);
+  const r = await page.evaluate(() => {
+    const J = __jogo; for (let i = 0; i < 200; i++) J.desenha(1 / 30);
+    const t = document.querySelector("#capa h1").getBoundingClientRect(), [x, z] = [0, 6.3], a = J.tela.giro + 0.45, base = J.naTela(x, 0.5, z), topo = J.naTela(x, 5, z), b = J.naTela(x + Math.sin(a) * 2.5, 2, z + Math.cos(a) * 2.5);
+    const livre = ([px, py]) => px > 0 && px < innerWidth && py > 0 && (innerWidth > innerHeight ? px > t.right : py < t.top);
+    return [base, topo, b].map(livre);
+  });
+  expect(r).toEqual([true, true, true]);
+  await page.locator("#jogar").click();
+  expect(await page.evaluate(() => __jogo.modo)).toBe("jogo");
+  expect(erros).toEqual([]);
+});
+
 test("quem nunca jogou aprende tocando só onde a luz mostra", async ({ page, isMobile }) => {
   const erros = await abre(page);
   await page.locator("#jogar").click();

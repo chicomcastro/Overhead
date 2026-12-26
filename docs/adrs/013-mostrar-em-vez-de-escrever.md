@@ -11,3 +11,7 @@ Retratos dos modelos, ícones e efeitos no lugar de descrições. Texto só quan
 
 - Todo botão só com ícone precisa de `aria-label`.
 - Antes de escrever uma dica, tente resolver com cor, movimento ou retrato.
+
+## Atualização
+
+Frase na tela não termina em ponto final: soa duro e pouco natural. Ponto entre duas frases, `?` e `!` continuam. `tools/3d/teste.mjs` confere os textos das fases, runas e conquistas.
