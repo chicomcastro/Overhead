@@ -15,6 +15,8 @@ async function abre(page, { iphone = false } = {}) {
   await page.route("**/fonts.g*/**", (r) => r.abort());
   await page.goto("/3d/index.html");
   await expect(page.locator("#jogar")).toBeEnabled({ timeout: 60_000 });
+  // sem placa de vídeo, desenhar em resolução cheia leva o teste ao limite de tempo; posição e lógica não dependem dela
+  await page.evaluate(() => { __jogo.tela.px = 0.3; dispatchEvent(new Event("resize")); });
   return erros;
 }
 const toca = (page, isMobile, x, y) => (isMobile ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
