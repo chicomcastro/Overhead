@@ -38,3 +38,12 @@ Autores do Overhead: Francisco Castro, Carlos Matheus e Luiz Henrique. Músicas 
 - `pessoa-sim.js`: o que muda nas regras. O bruxo anda, mira, ergue a torre onde está e apanha de quem encosta. As almas caem no chão: quem busca leva tudo, quem deixa recebe metade depois. O resto vem de `sim.js`, sem alteração.
 - `pessoa.js`: câmera, controles (toque, teclado e mouse, controle), aula e interface.
 - `node tools/3d/pessoa_robo.mjs 40`: robôs que andam e miram. A dificuldade das três fases está em `DIFP`.
+- Na capa dá para escolher **De torre em torre** (o bruxo só fica em pedestais e torres, dificuldade em `DIFA`) ou **Andando solto**.
+
+## O cerco
+
+`cerco.html` é outro teste: defesa do castelo em primeira pessoa, em sete ondas. Também fica fora do menu do jogo.
+
+- `cerco-sim.js`: regras próprias. Os cavaleiros arrombam três portões, entram e atacam o bruxo ou a princesa. Torres só em pedestais; carregam sem o bruxo e explodem quando ele salta nelas. Muralha tapa a visão e o tiro.
+- `castelo.js`: desenho do castelo e da tropa. `cerco.js`: câmera, controles, aula e interface.
+- `node tools/3d/cerco_robo.mjs 40`: robôs do cerco.
