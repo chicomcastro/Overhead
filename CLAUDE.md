@@ -39,7 +39,8 @@ unity/             # projeto Unity original (legado, não usado pela versão web
 
 - Código em `web/3d/`, em módulos ES sem build. three.js vem de CDN pelo importmap.
 - O merge na `master` publica no Pages (`/Overhead/3d/`). O artefato no Claude é publicado à mão, com os arquivos de `web/3d/`.
-- `sim.js` e `duelo.js` não desenham nem usam acaso (ADR-011). Mudou regra ou fase, rode `node tools/3d/teste.mjs`.
+- `sim.js` e `duelo.js` não desenham nem usam acaso (ADR-011). Mudou regra ou fase, rode `node tools/3d/teste.mjs`. Se mexeu na dificuldade, refaça também as metas de estrelas com `node tools/3d/metas.mjs` (ADR-015).
+- Telas, aula, câmera e música: `cd e2e && npx playwright test jogo3d` (ADR-014). Pense primeiro no celular em pé.
 - Pouco texto na tela: retrato e ícone antes de frase (ADR-013).
 - Backlog em `docs/BACKLOG-3D.md`, cópia da planilha.
 
