@@ -13,9 +13,11 @@ Rode com `python3 -m http.server` dentro de `web/` e abra `/3d/`.
 | `cena.js`, `mapa.js` | Desenho: palco, personagens, efeitos, mapa da campanha |
 | `controles.js`, `rede.js`, `som.js` | Teclado e controles, sala remota, som |
 | `jogo.js` | Fluxo e interface |
-| `aula.js` | A primeira partida, que ensina jogando |
+| `aula.js` | A aula, separada da fase 1 |
+| `metas.js` | Pontos para duas e três estrelas, gerado por `tools/3d/metas.mjs` |
+| `conquistas.js` | Conquistas e o que cada uma pede |
 
-Testes das regras: `node tools/3d/teste.mjs`. Testes de tela: `cd e2e && npx playwright test jogo3d`. Medir a dificuldade: `node tools/3d/relata.mjs`. Recalibrar: `node tools/3d/calibra.mjs`, com os números das fases (0 a 23) para ajustar só algumas.
+Testes das regras: `node tools/3d/teste.mjs`. Testes de tela: `cd e2e && npx playwright test jogo3d`. Medir dificuldade, duração e estrelas: `node tools/3d/relata.mjs` (última medição em [BALANCEAMENTO-3D](../../docs/BALANCEAMENTO-3D.md)). Refazer as metas de estrelas: `node tools/3d/metas.mjs`. Recalibrar: `node tools/3d/calibra.mjs`, com os números das fases (0 a 23) para ajustar só algumas.
 
 Decisões: `docs/adrs/007` a `013`. Backlog: planilha "Overhead: backlog", com cópia em `docs/BACKLOG-3D.md`.
 

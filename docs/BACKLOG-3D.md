@@ -40,3 +40,8 @@ Cópia da planilha "Overhead: backlog". Em **Validar**, está pronto e espera al
 | 34 | Uma música por vez no iPhone | Validar | Alta | Base | Só a música da fase toca durante a fase |
 | 35 | Calibragem com novato e por par de magos | Validar | Alta | Diversão | A dupla sua tanto quanto quem joga só |
 | 36 | Testes de navegador do 3D | Feito | Alta | Base | Aula, telas, música e dupla rodam no CI |
+| 37 | Pontos, combo e estrelas por meta | Validar | Alta | Diversão | Dá vontade de repetir a fase para subir de estrela |
+| 38 | Conquistas | Validar | Média | Diversão | Pelo menos uma muda o jeito de jogar |
+| 39 | Começo mais difícil e fases mais curtas | Validar | Alta | Diversão | Quem começa sente risco na fase 2 ou 3 |
+| 40 | Aula com fim claro, ensinando a evoluir | Validar | Alta | Diversão | Alguém novo evolui uma torre sozinho na fase 1 |
+| 41 | Placar entre amigos | A fazer | Média | Co-op | Depende do backend |

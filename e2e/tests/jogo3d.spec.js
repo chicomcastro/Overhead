@@ -31,6 +31,7 @@ test("quem nunca jogou aprende tocando só onde a luz mostra", async ({ page, is
       for (let i = 0; i < 6; i++) J.vive(1 / 30);
       J.desenha(1 / 30);
       if (!J.aula) return { fim: { modo: J.modo, vidas: J.g.vidas, saltos: J.g.saltos, torres: J.g.torres.length } };
+      if (J.modo !== "jogo") return { nada: 1 };
       const f = document.getElementById("aFuro").getBoundingClientRect();
       return { preso: J.aula.preso && !document.getElementById("aula").hidden, passo: J.aula.passo, total: J.aula.total, x: f.x + f.width / 2, y: f.y + f.height / 2 };
     });
@@ -38,7 +39,12 @@ test("quem nunca jogou aprende tocando só onde a luz mostra", async ({ page, is
     if (e.preso) { passos.add(e.passo); await toca(page, isMobile, e.x, e.y); }
   }
   expect(fim, "a aula não terminou; passos vistos: " + [...passos]).toBeTruthy();
-  expect(passos.size).toBe(10);
+  expect(passos.size).toBe(12);
+  expect(fim.modo).toBe("fim");
+  await expect(page.locator("#fCorpo")).toContainText("já é bruxo");
+  expect(await page.evaluate(() => __jogo.g.torres.some((t) => t.nivel > 1))).toBe(true);
+  await page.locator("#fCorpo .forte").click();
+  expect(await page.evaluate(() => [__jogo.modo, !!__jogo.aula, __jogo.g.onda])).toEqual(["jogo", false, 0]);
   expect(fim.saltos).toBeGreaterThanOrEqual(2);
   expect(fim.vidas).toBeGreaterThanOrEqual(8);
   expect(erros).toEqual([]);
@@ -76,6 +82,23 @@ test("botões cabem na tela, não se cobrem e têm tamanho de dedo", async ({ pa
   // última fase: todas as seis torres na loja
   await page.evaluate(() => { const J = __jogo; J.inicia(23); J.cur[0].lugar = 0; J.desenha(0.03); });
   expect(await confere("partida")).toEqual([]);
+});
+
+test("fim de fase soma os pontos, dá estrelas pela meta e guarda recorde e conquistas", async ({ page }) => {
+  await abre(page);
+  await veterano(page);
+  const joga = (vidas, bum) => page.evaluate(async ([vidas, bum]) => {
+    const J = __jogo; J.inicia(3); const g = J.g; Object.assign(g, { venceu: true, fase: "fim", vidas, maiorBum: 9, t: J.S.par(g.F) }); g.pts.bum = bum; g.almas = 0;
+    const c = J.S.conta(g), e = J.S.estrelas(g); g.ev.push({ e: "fim" }); J.andar(1 / 60); for (let i = 0; i < 60; i++) J.vive(1 / 30);
+    return { total: c.total, soma: c.cav + c.bum + c.tempo + c.vida + c.alma, e, est: J.P.est[3], rec: J.P.pts[3], strike: J.P.con.strike };
+  }, [vidas, bum]);
+  const ruim = await joga(1, 0);
+  expect(ruim).toMatchObject({ e: 1, est: 1, strike: 1 }); expect(ruim.total).toBe(ruim.soma);
+  const boa = await joga(10, 9999);
+  expect(boa).toMatchObject({ e: 3, est: 3, rec: boa.total });
+  expect(await joga(1, 0)).toMatchObject({ e: 1, est: 3, rec: boa.total }); // recorde não cai
+  const cabe = await page.evaluate(() => { const r = document.querySelector("#fCorpo .forte").getBoundingClientRect(); return r.bottom <= innerHeight && r.right <= innerWidth; });
+  expect(cabe).toBe(true);
 });
 
 for (const iphone of [false, true])
