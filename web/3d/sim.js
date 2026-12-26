@@ -19,12 +19,12 @@ export const MAGOS = {
   ignea: { nome: 'Ígnea', el: ['fogo', 'mao'], poder: 'Cometa', txt: 'Derruba uma pedra em chamas no alvo' },
 };
 export const RUNAS = {
-  leve: { nome: 'Passo leve', pede: 2, txt: 'Salta quase sem descanso.' },
-  colheita: { nome: 'Colheita', pede: 3, txt: 'Explosão rende almas em dobro.' },
-  rastro: { nome: 'Rastro', pede: 4, txt: 'O salto machuca quem está embaixo.' },
-  vigilia: { nome: 'Vigília', pede: 5, txt: 'Sua torre atira feito louca.' },
-  brasa: { nome: 'Brasa', pede: 6, txt: 'Depois do BUM, sobra um restinho.' },
-  eco: { nome: 'Eco', pede: 7, txt: 'A torre vizinha explode junto.' },
+  leve: { nome: 'Passo leve', pede: 2, txt: 'Salta quase sem descanso' },
+  colheita: { nome: 'Colheita', pede: 3, txt: 'Explosão rende almas em dobro' },
+  rastro: { nome: 'Rastro', pede: 4, txt: 'O salto machuca quem está embaixo' },
+  vigilia: { nome: 'Vigília', pede: 5, txt: 'Sua torre atira feito louca' },
+  brasa: { nome: 'Brasa', pede: 6, txt: 'Depois do BUM, sobra um restinho' },
+  eco: { nome: 'Eco', pede: 7, txt: 'A torre vizinha explode junto' },
 };
 export const R = { vidas: 10, almas: 30, recarga: 11, viagem: .45, espera: 1.4, raio: 4.6, passada: 31, inicio: 16, combo: 8, presenca: 1.8, contraEscudo: .2, calor: 3.6, pausa: 8, nivelMax: 3, dtMago: 15, cdMago: .6, alcanceMago: 6.2, minimo: .35, cdPoder: 18, hpOnda: 1.1, nevoa: .6, aviso: 3.5, mare: 32 };
 const dd = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), lin = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);

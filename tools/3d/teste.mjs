@@ -1,5 +1,8 @@
 // Verificação rápida para o CI: node tools/3d/teste.mjs
 import assert from 'node:assert/strict'; import * as S from '../../web/3d/sim.js'; import * as D from '../../web/3d/duelo.js'; import { MUNDOS, carrega } from '../../web/3d/fases.js'; import { jogar } from './robo.mjs';
+const FASES_TODAS = () => MUNDOS.flatMap(m => m.fases);
+// Copy sem ponto final no fim da frase (ADR-013).
+{ const { CONQ } = await import('../../web/3d/conquistas.js'), T = [...FASES_TODAS().flatMap(f => [f.intro, f.traz?.txt]), ...Object.values(S.RUNAS).map(r => r.txt), ...Object.values(CONQ).map(c => c.txt)].filter(Boolean); assert(T.length > 60); for (const t of T) assert(!/[^.]\.$/.test(t), 'ponto final sobrando: ' + t); }
 const medEst = [], craEst = [], parte = (L, n) => L.filter(e => e >= n).length / L.length;
 for (let w = 0; w < 4; w++) for (let i = 0; i < 6; i++) { const F = carrega(w, i), nome = MUNDOS[w].fases[i].nome; assert(F.lug.length >= 8, nome + ': poucos lugares'); assert.equal(jogar(w, i, { estilo: 'parado' }).v, false, nome + ': dá para vencer sem saltar');
   const joga = o => { const R = [1, 2, 3, 4, 5, 6].map(seed => jogar(w, i, { ...o, seed })); assert(R.every(r => !r.trava), nome + ': partida sem fim'); assert(R.reduce((s, r) => s + r.t, 0) / 6 < 300, nome + ': passa de 5 minutos'); return R; }, venceu = o => joga(o).filter(r => r.v).length;

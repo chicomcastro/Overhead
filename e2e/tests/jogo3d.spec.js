@@ -15,10 +15,26 @@ async function abre(page, { iphone = false } = {}) {
   await page.route("**/fonts.g*/**", (r) => r.abort());
   await page.goto("/3d/index.html");
   await expect(page.locator("#jogar")).toBeEnabled({ timeout: 60_000 });
+  // sem placa de vídeo, desenhar em resolução cheia leva o teste ao limite de tempo; posição e lógica não dependem dela
+  await page.evaluate(() => { __jogo.tela.px = 0.3; dispatchEvent(new Event("resize")); });
   return erros;
 }
 const toca = (page, isMobile, x, y) => (isMobile ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
 const veterano = (page) => page.evaluate(() => { const J = __jogo; J.P.tudo = true; J.vaiMapa(); J.desenha(0.03); });
+
+test("capa mostra o bruxo e a torre, sem nada por cima", async ({ page }) => {
+  const erros = await abre(page);
+  const r = await page.evaluate(() => {
+    const J = __jogo; for (let i = 0; i < 200; i++) J.desenha(1 / 30);
+    const t = document.querySelector("#capa h1").getBoundingClientRect(), [x, z] = [0, 6.3], a = J.tela.giro + 0.45, base = J.naTela(x, 0.5, z), topo = J.naTela(x, 5, z), b = J.naTela(x + Math.sin(a) * 2.5, 2, z + Math.cos(a) * 2.5);
+    const livre = ([px, py]) => px > 0 && px < innerWidth && py > 0 && (innerWidth > innerHeight ? px > t.right : py < t.top);
+    return [base, topo, b].map(livre);
+  });
+  expect(r).toEqual([true, true, true]);
+  await page.locator("#jogar").click();
+  expect(await page.evaluate(() => __jogo.modo)).toBe("jogo");
+  expect(erros).toEqual([]);
+});
 
 test("quem nunca jogou aprende tocando só onde a luz mostra", async ({ page, isMobile }) => {
   const erros = await abre(page);
@@ -111,6 +127,41 @@ for (const iphone of [false, true])
     expect(await vai("mapa")).toEqual(["menu"]);
     expect(await vai(4)).toEqual(["musica"]);
   });
+
+test("dois controles: do mapa à partida sem mouse, cada um com o seu bruxo", async ({ page, isMobile }) => {
+  test.skip(isMobile, "um projeto basta");
+  await abre(page);
+  await veterano(page);
+  const r = await page.evaluate(async () => {
+    const pad = (index) => ({ index, buttons: Array.from({ length: 17 }, () => ({ pressed: false })), axes: [0, 0, 0, 0] }), C = [pad(0), pad(1)];
+    Object.defineProperty(navigator, "getGamepads", { value: () => C });
+    const M = await import("./controles.js"), J = __jogo;
+    const aperta = async (c, i) => { C[c].buttons[i].pressed = true; M.leControles(); C[c].buttons[i].pressed = false; M.leControles(); await new Promise((r) => setTimeout(r, 60)); };
+    const A = 0, X = 2, START = 9;
+    await aperta(0, X); // abre a dupla
+    await aperta(0, A); // quem abriu não vira o jogador 2
+    const cedo = M.ctl.p2;
+    if (document.getElementById("folha").hidden) await aperta(0, X);
+    await aperta(1, A);
+    const entrou = M.ctl.p2;
+    await aperta(0, A); // fecha o menu, sem desfazer a dupla
+    const segue = M.ctl.p2;
+    await aperta(0, A); // começa a fase
+    const magos = J.g.magos.length; J.g.almas = 100;
+    await aperta(0, A); await aperta(1, A); // cada um ergue
+    const torres = J.g.torres.length;
+    for (let i = 0; i < 70; i++) J.andar(1 / 60);
+    await aperta(0, A); await aperta(1, A); // cada um salta
+    for (let i = 0; i < 70; i++) J.andar(1 / 60);
+    const onde = J.g.magos.map((m) => J.g.torres.indexOf(m.torre));
+    const antes = JSON.stringify(J.cur.map((c) => [c.lugar, c.torre?.id]));
+    C[1].axes = [1, 0]; M.leControles(); C[1].axes = [0, 0]; M.leControles();
+    const moveu = antes !== JSON.stringify(J.cur.map((c) => [c.lugar, c.torre?.id]));
+    await aperta(1, START);
+    return { cedo, entrou, segue, magos, torres, onde, moveu, pausa: !document.getElementById("folha").hidden };
+  });
+  expect(r).toEqual({ cedo: null, entrou: "c1", segue: "c1", magos: 2, torres: 3, onde: [1, 2], moveu: true, pausa: true });
+});
 
 test("dupla no mesmo aparelho: cada um ergue e salta com o seu mago", async ({ page, isMobile }) => {
   test.skip(isMobile, "no celular a dupla precisa de controle");
