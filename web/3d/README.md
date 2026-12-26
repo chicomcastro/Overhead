@@ -30,3 +30,11 @@ Decisões: `docs/adrs/007` a `013`. Backlog: planilha "Overhead: backlog", com c
 | Dois PCs | Não, falta o backend | Experimental, para quem tem permissão de interagir no artefato |
 
 Autores do Overhead: Francisco Castro, Carlos Matheus e Luiz Henrique. Músicas de Francisco Castro.
+
+## Protótipo em primeira pessoa
+
+`pessoa.html` mostra a batalha pelos olhos do bruxo. É um teste, com três fases do Reino, e não aparece no menu do jogo.
+
+- `pessoa-sim.js`: o que muda nas regras. O bruxo anda, mira, ergue a torre onde está e apanha de quem encosta. As almas caem no chão: quem busca leva tudo, quem deixa recebe metade depois. O resto vem de `sim.js`, sem alteração.
+- `pessoa.js`: câmera, controles (toque, teclado e mouse, controle), aula e interface.
+- `node tools/3d/pessoa_robo.mjs 40`: robôs que andam e miram. A dificuldade das três fases está em `DIFP`.

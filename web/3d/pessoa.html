@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Overhead 3D: olhos do bruxo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Alegreya+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--osso:#f3e6cf;--fundo:#1a1020d9;--sol:#ffcf7a}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#3a2a33;color:var(--osso);font:17px/1.35 "Alegreya Sans",system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+canvas{display:block}#c{position:fixed;inset:0;width:100%;height:100%;outline:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:none}button:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+h1,h2,.n{font-family:"Uncial Antiqua",Georgia,serif;font-weight:400;margin:0;line-height:1.05}p{margin:0}[hidden]{display:none!important}
+svg{width:26px;height:26px;fill:currentColor;display:block}svg .f{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#ui>*{position:fixed;z-index:2}
+#hud{top:calc(12px + env(safe-area-inset-top));left:16px;display:grid;gap:5px;text-shadow:0 2px 6px #000a;pointer-events:none}#hud>div{display:flex;align-items:center;gap:6px;font-size:28px}#hud .v{color:#ff6a7a}#hud .a{color:#c9a0ff}#hud .n{color:var(--osso)}#fol{gap:4px!important}#fol i{width:22px;height:9px;border-radius:5px;background:#7dffcf}#fol i.nao{background:#0d060fb0;box-shadow:0 0 0 1px #fff5}
+#mini{top:calc(12px + env(safe-area-inset-top));right:14px;width:124px;height:124px;border-radius:50%;background:#1a1020b0;box-shadow:0 0 0 3px #1a1020d9}
+#ondas{top:calc(142px + env(safe-area-inset-top));right:14px;width:124px;display:flex;gap:4px}#ondas i{flex:1;height:7px;border-radius:4px;background:#0d060fb0;box-shadow:0 0 0 1px #fff5}#ondas i.ja{background:var(--sol)}
+#menuB{top:calc(12px + env(safe-area-inset-top));right:148px;width:46px;height:46px;border-radius:12px;background:var(--fundo);display:grid;place-items:center}
+#cruz{left:50%;top:50%;width:30px;height:30px;margin:-15px;pointer-events:none;opacity:.85}#cruz::before,#cruz::after{content:"";position:absolute;background:#fff;border-radius:2px;box-shadow:0 0 4px #000}#cruz::before{left:13px;top:13px;width:4px;height:4px;border-radius:50%}#cruz::after{inset:0;background:none;border:2.500px solid transparent;border-radius:50%;box-shadow:none}#cruz.k::after{border-color:#ff6a4a}
+#marcas{inset:0;pointer-events:none}.m{position:absolute;left:0;top:0;width:58px;height:58px;margin:-29px;border-radius:50%;padding:5px;background:conic-gradient(var(--k) var(--q,0%),#1a1020e0 0);pointer-events:auto}.m span{display:block;width:100%;height:100%;border-radius:50%;background:#2a1a34;overflow:hidden}.m img{width:100%;height:100%;display:block;pointer-events:none}.m.cheia{box-shadow:0 0 0 3px var(--k),0 0 18px 3px var(--k)}.m.alvo{width:72px;height:72px;margin:-36px}.m.fora span{opacity:.85}.m u{position:absolute;left:50%;top:50%;width:0;height:0;border:9px solid transparent;border-left-color:var(--k);margin:-9px 0 0 -4px}.m.mae{--q:100%;--k:#ff5a6a}
+#esq{left:0;bottom:0;width:0;height:0}#base{position:absolute;pointer-events:none;width:124px;height:124px;margin:-62px;border-radius:50%;background:#1a102070;border:2px solid #fff5}#base i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:#f3e6cfd0}#base.dica{animation:pisca 1.3s infinite}@keyframes pisca{50%{opacity:.45}}
+#dir{right:14px;bottom:calc(16px + env(safe-area-inset-bottom));display:grid;justify-items:end;gap:12px}#cartas{display:flex;gap:7px}.carta{position:relative;width:68px;background:var(--fundo);border-radius:14px;padding:2px 4px 5px;border-bottom:4px solid var(--k);display:grid;justify-items:center;font-weight:700;font-size:18px;line-height:1}.carta img{width:54px;height:54px;pointer-events:none}.carta b{display:flex;align-items:center;gap:2px}.carta svg{width:15px;height:15px;color:#c9a0ff}.carta.nao{opacity:.5}.carta.vai{box-shadow:0 0 0 3px var(--sol),0 0 20px 4px #ffcf7a90}.carta kbd{position:absolute;left:4px;top:3px}
+#acoes{display:flex;align-items:flex-end;gap:12px}#salta{width:98px;height:98px;border-radius:50%;background:var(--fundo);display:grid;place-items:center;align-content:center;font-weight:700;opacity:.55}#salta svg{width:42px;height:42px}#salta.ok{opacity:1;background:var(--k);color:#1a1020}#poder{width:70px;height:70px;border-radius:50%;padding:5px;background:conic-gradient(var(--sol) var(--q,0%),#1a1020 0)}#poder span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#2a1a34}#poder.ok span{background:var(--sol);color:#2a1608}
+kbd{font:700 13px "Alegreya Sans",sans-serif;background:#0008;border-radius:5px;padding:0 5px}.toque kbd{display:none}
+#vem{left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top));background:var(--sol);color:#2a1608;border-radius:12px;font-weight:700;font-size:18px;padding:0 14px;min-height:46px;white-space:nowrap}
+#fala{left:0;right:0;top:27%;text-align:center;pointer-events:none;padding:0 16px}#fala span{display:inline-block;background:var(--osso);color:#2a1608;border-radius:16px;padding:9px 18px;font-size:21px;line-height:1.15;font-weight:700}
+#grito{left:0;right:0;top:37%;text-align:center;pointer-events:none;font:400 40px "Uncial Antiqua",Georgia,serif;text-shadow:0 3px 10px #000;opacity:0}
+#dor{inset:0;pointer-events:none;box-shadow:inset 0 0 90px 30px #ff2a2a;opacity:0}
+#clarao{inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 60%,transparent 25%,var(--c,#fff) 130%)}
+#chefe{left:50%;transform:translateX(-50%);top:calc(70px + env(safe-area-inset-top));width:min(360px,44vw);height:12px;border-radius:6px;background:#2a0d12;overflow:hidden;pointer-events:none}#chefe b{display:block;height:100%;background:#ff6a4a}
+@media(max-width:620px){#vem{left:16px;transform:none;top:calc(112px + env(safe-area-inset-top))}#chefe{left:16px;transform:none;top:calc(172px + env(safe-area-inset-top));width:200px}}
+#capa{position:fixed;z-index:7;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;text-align:center;padding:24px 18px calc(6vh + env(safe-area-inset-bottom));background:linear-gradient(transparent 25%,#1a1020e0 85%)}#capa h1{font-size:clamp(40px,9vw,76px);text-shadow:0 4px 18px #000a}#capa p{font-size:21px}.fases{display:flex;gap:9px}.fases button{width:104px;background:#241630e6;border-radius:14px;padding:6px 6px 9px;font-weight:700;line-height:1.1;display:grid;justify-items:center}.fases button[aria-pressed=true]{box-shadow:0 0 0 3px var(--sol)}.fases img{width:66px;height:66px}
+.forte{background:var(--sol);color:#2a1608;border-radius:12px;font-weight:700;font-size:21px;padding:0 34px;min-height:54px}.b{background:#ffffff14;border-radius:12px;font-weight:700;padding:0 18px;min-height:54px}#teclas{font-size:15px;opacity:.85;line-height:1.8}.toque #teclas{display:none}
+#folha{position:fixed;z-index:8;inset:0;display:grid;place-items:center;padding:16px;background:#0d060fb8}#folha>div{background:#241630;border-radius:16px;padding:22px;width:min(440px,100%);display:grid;gap:14px;text-align:center;justify-items:center}#folha h2{font-size:30px}.nums{display:flex;gap:20px}.nums div{display:grid;justify-items:center;line-height:1.15}.nums b{font-size:26px}.linha{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+@media(max-height:480px){#capa{justify-content:center;gap:9px}#mini{width:96px;height:96px}#ondas{top:112px;width:96px}#menuB{right:120px}#fala{top:20%}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+</head><body>
+<canvas id="c" tabindex="0" aria-label="O campo de batalha visto pelos olhos do bruxo"></canvas>
+<div id="ui" hidden><div id="dor"></div><div id="clarao"></div><div id="marcas"></div><div id="cruz"></div>
+<div id="hud"><div class="v"><span id="iV"></span><span class="n" id="hV"></span></div><div class="a"><span id="iA"></span><span class="n" id="hA"></span></div><div id="fol" role="img" aria-label="Fôlego"></div></div>
+<canvas id="mini" width="248" height="248" aria-hidden="true"></canvas><div id="ondas"></div><button id="menuB" aria-label="Pausa"></button>
+<button id="vem"></button><div id="chefe" hidden><b></b></div><div id="fala" role="status"></div><div id="grito"></div>
+<div id="esq"><div id="base"><i></i></div></div>
+<div id="dir"><div id="cartas"></div><div id="acoes"><button id="poder" aria-label="Vórtice"><span></span></button><button id="salta" aria-label="Saltar para a torre na mira"></button></div></div></div>
+<div id="capa"><h1>Olhos do bruxo</h1><p id="sub">Carregando</p><div class="fases" id="fases"></div><button class="forte" id="jogar" disabled>Jogar</button><p id="teclas"><kbd>WASD</kbd> anda <kbd>mouse</kbd> mira e atira <kbd>espaço</kbd> salta <kbd>1</kbd> a <kbd>3</kbd> ergue <kbd>E</kbd> evolui <kbd>F</kbd> poder <kbd>T</kbd> próxima onda</p></div>
+<div id="folha" hidden role="dialog" aria-modal="true"><div id="fc"></div></div>
+<script type="module" src="pessoa.js"></script>
+</body></html>
