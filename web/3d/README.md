@@ -42,7 +42,7 @@ Autores do Overhead: Francisco Castro, Carlos Matheus e Luiz Henrique. Músicas 
 
 ## O cerco
 
-`cerco.html` é outro teste: defesa do castelo em primeira pessoa, em sete ondas. Também fica fora do menu do jogo.
+`cerco.html` é outro teste: defesa do castelo em primeira pessoa, com três fases de sete ondas (`FASES` em `cerco-sim.js`): A muralha, As escadas e O aríete. Cada fase traz uma mecânica e três estrelas: vencer, a meta da fase e os pontos. Também fica fora do menu do jogo.
 
 - `cerco-sim.js`: regras próprias. Os cavaleiros arrombam três portões, entram e atacam o bruxo ou a porta da torre onde a princesa está presa; se a porta cai, acaba. As aves estão desligadas.
 - Os três portões têm cor (amarelo, verde e rosa). De cima de um pedestal vizinho dá para consertar o portão, gastando almas. O BUM é uma habilidade: sai quando o jogador quer, de cima de uma torre com pelo menos meia carga. Dá para trocar uma torre por outra e receber 70% de volta. Torres só em pedestais; carregam sem o bruxo e explodem quando ele salta nelas. Muralha tapa a visão e o tiro.

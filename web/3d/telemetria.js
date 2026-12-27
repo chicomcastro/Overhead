@@ -1,6 +1,6 @@
 // Registro das partidas do cerco: um documento por partida, com um bloco por onda. Sem nome nem dado pessoal.
 // No artefato, grava no banco da página (só para quem pode gravar). Fora dele, o jogador copia o resumo.
-export const VERSAO = 'cerco-4';
+export const VERSAO = 'cerco-5';
 const r1 = v => Math.round(v * 10) / 10;
 let db = null, pronto = false; const espera = new Set();
 export const liga = (async () => { try { db = await window.claude?.use?.('db') || null; } catch { db = null; } pronto = true; return db; })();
@@ -23,7 +23,7 @@ export class Registro {
   passoAula(n) { this.p.aula[n] = r1(this.p.ondas.reduce((a, o) => a + o.seg, 0) + this.o.seg); }
   fecha(g) { const o = this.o; for (const k of ['seg', 'conserta', 'chao', 'muralha', 'torre', 'semVer']) o[k] = r1(o[k]); o.porta = Math.round(g.porta); o.port = g.port.map(p => p.ativo ? Math.round(p.hp) : -1); o.almas = g.almas | 0; if (this.q.length) { const q = this.q.sort((a, b) => a - b); o.ms = r1(q[q.length >> 1]); o.ms95 = r1(q[q.length * .95 | 0]); } this.q = []; this.p.ondas.push(o); this.o = onda(o.n + 1, g); }
   salva(g) { this.p.onda = g.onda; this.p.pontos = g.pontos; grava(this.p); }
-  termina(g, como) { if (this.p.fim !== 'andando') return; if (this.o.seg > 1) this.fecha(g); this.p.fim = como; this.salva(g); }
+  termina(g, como) { if (this.p.fim !== 'andando') return; Object.assign(this.p, { subiram: g.subiram, arietes: g.passou, quebras: g.quebras, estrelas: g.estr || null }); if (this.o.seg > 1) this.fecha(g); this.p.fim = como; this.salva(g); }
   // Se a pessoa fechar a página no meio, fica gravado até aqui como "andando".
   marca(g) { if (this.p.fim !== 'andando') return; const c = JSON.parse(JSON.stringify(this.p)); c.meio = { onda: g.onda, seg: r1(this.o.seg), porta: Math.round(g.porta), mortos: this.o.mortos, quedas: this.o.quedas }; c.onda = g.onda; c.pontos = g.pontos; grava(c); }
   texto() { return 'cerco:' + JSON.stringify(this.p); }
