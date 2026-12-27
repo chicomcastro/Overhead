@@ -44,6 +44,6 @@ Autores do Overhead: Francisco Castro, Carlos Matheus e Luiz Henrique. Músicas 
 
 `cerco.html` é outro teste: defesa do castelo em primeira pessoa, em sete ondas. Também fica fora do menu do jogo.
 
-- `cerco-sim.js`: regras próprias. Os cavaleiros arrombam três portões, entram e atacam o bruxo ou a princesa. Torres só em pedestais; carregam sem o bruxo e explodem quando ele salta nelas. Muralha tapa a visão e o tiro.
+- `cerco-sim.js`: regras próprias. Os cavaleiros arrombam três portões, entram e atacam o bruxo ou a porta da torre onde a princesa está presa; se a porta cai, acaba. As aves só atacam o bruxo e avisam antes de mergulhar. Torres só em pedestais; carregam sem o bruxo e explodem quando ele salta nelas. Muralha tapa a visão e o tiro.
 - `castelo.js`: desenho do castelo e da tropa. `cerco.js`: câmera, controles, aula e interface.
 - `node tools/3d/cerco_robo.mjs 40`: robôs do cerco.
