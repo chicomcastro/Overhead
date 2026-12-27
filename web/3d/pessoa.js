@@ -113,7 +113,8 @@ function quadro(dt) { if (modo === 'jogo') { lento -= dt; const d = lento > 0 ? 
   if (alto) { const L = P.livres(g); palco.peds.forEach((o, i) => { o.visible = L.some(p => p.ped === i); o.luz.material.opacity = .5 + .3 * Math.sin(te * 3 + i); }); }
   efeitos(dt, h); pulsa(dt, modo !== 'jogo'); if (sombraN++ % 3 === 0) rend.shadowMap.needsUpdate = true; if (!window.__cego) rend.render(cena, cam); }
 // resolução cai se o aparelho não acompanhar
-let ult = 0, L = [], trava = 0; function laco(t) { requestAnimationFrame(laco); const b = t - ult; if (b < 7) return; ult = t; quadro(Math.min(.05, b / 1000)); if (b < 200) L.push(b); if (L.length > 70) { L.sort((a, b) => a - b); const m = L[35]; L = []; if (m > 24 && tela.px > .7 && !trava) { const a = tela.px; tela.px = Math.max(.7, a * .82); tela.ant = m; medir(); lente(); if (tela.med && m > tela.med * .95) trava = 1; tela.med = m; } } }
+// A nitidez muda antes de desenhar: mexer no tamanho depois apaga a imagem por um quadro. Na capa, não mede.
+let ult = 0, L = [], trava = 0, nova = 0; function laco(t) { requestAnimationFrame(laco); const b = t - ult; if (b < 7) return; ult = t; if (nova) { tela.px = nova; nova = 0; medir(); lente(); } quadro(Math.min(.05, b / 1000)); if (modo !== 'jogo') { L = []; return; } if (b < 200) L.push(b); if (L.length > 70) { L.sort((a, b) => a - b); const m = L[35]; L = []; if (m > 24 && tela.px > .7 && !trava) { nova = Math.max(.7, tela.px * .82); if (tela.med && m > tela.med * .95) trava = 1; tela.med = m; } } }
 
 // ---------- capa, pausa e fim
 function folha(html) { $('fc').innerHTML = html; $('folha').hidden = false; $('fc').querySelector('.forte')?.focus(); }
