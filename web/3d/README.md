@@ -47,4 +47,4 @@ Autores do Overhead: Francisco Castro, Carlos Matheus e Luiz Henrique. Músicas 
 - `cerco-sim.js`: regras próprias. Os cavaleiros arrombam três portões, entram e atacam o bruxo ou a porta da torre onde a princesa está presa; se a porta cai, acaba. As aves só atacam o bruxo e avisam antes de mergulhar. Torres só em pedestais; carregam sem o bruxo e explodem quando ele salta nelas. Muralha tapa a visão e o tiro.
 - `castelo.js`: desenho do castelo e da tropa. `cerco.js`: câmera, controles, aula e interface.
 - `node tools/3d/cerco_robo.mjs 40`: robôs do cerco.
-- `telemetria.js`: registra cada partida, onda por onda, sem nome. No artefato grava em `partidas/<id>`, que só o dono lê. Onde não há banco (Pages ou link público), a tela de fim tem "Copiar resumo".
+- `telemetria.js`: registra cada partida, onda por onda, sem nome. No artefato grava em `partidas/<id>`; quem abre o artefato logado também pode ler. Onde não há banco (Pages ou link público), a tela de fim tem "Copiar resumo".
