@@ -179,3 +179,32 @@ test("dupla no mesmo aparelho: cada um ergue e salta com o seu mago", async ({ p
   });
   expect(r).toEqual({ a: true, b: true, magos: [1, 2] });
 });
+
+test("o cerco em dupla: dois controles, cada um na sua metade da tela", async ({ page, isMobile }) => {
+  test.skip(isMobile, "a dupla é só no computador");
+  const erros = [];
+  page.on("pageerror", (e) => erros.push(e.message));
+  await page.addInitScript(() => { window.__parar = 1; window.__cego = 1; });
+  if (process.env.THREE_LOCAL) await page.route("**/three@0.170.0/**", (r) => r.fulfill({ path: process.env.THREE_LOCAL }));
+  await page.route("**/fonts.g*/**", (r) => r.abort());
+  await page.goto("/3d/cerco.html");
+  await expect(page.locator("#jogar")).toBeEnabled({ timeout: 60_000 });
+  await page.click("#jogarD");
+  const r = await page.evaluate(() => {
+    const novo = (index) => ({ index, id: "Xbox", buttons: Array.from({ length: 17 }, () => ({ pressed: false })), axes: [0, 0, 0, 0] }), C = [novo(0), novo(1)], J = __cerco;
+    Object.defineProperty(navigator, "getGamepads", { value: () => C });
+    const aperta = (c, i) => { C[c].buttons[i].pressed = true; J.quadro(1 / 60); C[c].buttons[i].pressed = false; J.quadro(1 / 60); }, roda = (s) => { for (let i = 0; i < s * 30; i++) J.quadro(1 / 30); };
+    const A = 0, X = 2, RB = 5, START = 9;
+    aperta(0, A); const um = J.disp.filter(Boolean).length; aperta(1, A); const cedo = J.modo; aperta(1, A);
+    const g = J.g; g.almas = 200;
+    g.hs.forEach((h, i) => { const t = J.S.lugares(g)[i]; h.yaw = Math.atan2(t.x - h.x, t.z - h.z); h.pitch = Math.atan2(t.y + 0.5 - h.y - 1.3, Math.hypot(t.x - h.x, t.z - h.z)); aperta(i, A); });
+    roda(1.5); aperta(1, RB); aperta(0, X); aperta(1, X);
+    const metades = document.querySelectorAll(".pn:not([hidden])").length, torres = g.torres.map((t) => t.tipo + t.lugar);
+    aperta(1, START);
+    return { um, cedo, metades, torres, modo: J.modo };
+  });
+  expect(r).toEqual({ um: 1, cedo: "entrada", metades: 2, torres: ["trevas0", "gelo1"], modo: "pausa" });
+  await page.click("#p4");
+  expect(await page.evaluate(() => [__cerco.modo, __cerco.dupla])).toEqual(["capa", false]);
+  expect(erros).toEqual([]);
+});

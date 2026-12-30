@@ -48,6 +48,7 @@ Autores do Overhead: Francisco Castro, Carlos Matheus e Luiz Henrique. Músicas 
 - Os três portões têm cor (amarelo, verde e rosa). De cima de um pedestal vizinho dá para consertar o portão, gastando almas. O BUM é uma habilidade: sai quando o jogador quer, de cima de uma torre com pelo menos meia carga. Dá para trocar uma torre por outra e receber 70% de volta. Torres só em pedestais; carregam sem o bruxo e explodem quando ele salta nelas. Muralha tapa a visão e o tiro.
 - `castelo.js`: desenho do castelo e da tropa. `cerco.js`: câmera, controles, aula e interface.
 - `node tools/3d/cerco_robo.mjs 40`: robôs do cerco.
-- Dupla: `novo(fase, true)` cria dois bruxos (`g.hs`) que dividem almas e torres. Troque quem age com `vez(g, i)` e passe uma lista de comandos para `passo`. Ainda não tem tela, só regras e robôs.
+- Dupla: `novo(fase, true)` cria dois bruxos (`g.hs`) que dividem almas e torres. Troque quem age com `vez(g, i)` e passe uma lista de comandos para `passo`.
+- Tela da dupla: dividida ao meio, só no computador (dois controles, ou um controle e teclado com mouse). Em `cerco.js`, `vira(i)` troca o jogador da vez: interface, câmera e estado são de cada um. Acontecimento com `quem` aparece só para o dono; sem `quem`, para os dois.
 - Na dupla (`DUPLA` em `cerco-sim.js`) vem mais gente, com mais vida, e um portão a mais é atacado ao mesmo tempo. No máximo 60 inimigos ficam na tela; o resto espera na vila. Quem fica 4 s sem mexer em nada não serve de isca.
 - `telemetria.js`: registra cada partida, onda por onda, sem nome. No artefato grava em `partidas/<id>`; quem abre o artefato logado também pode ler. Onde não há banco (Pages ou link público), a tela de fim tem "Copiar resumo".
