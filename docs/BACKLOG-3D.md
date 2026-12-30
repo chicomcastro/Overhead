@@ -45,3 +45,5 @@ Cópia da planilha "Overhead: backlog". Em **Validar**, está pronto e espera al
 | 39 | Começo mais difícil e fases mais curtas | Validar | Alta | Diversão | Quem começa sente risco na fase 2 ou 3 |
 | 40 | Aula com fim claro, ensinando a evoluir | Validar | Alta | Diversão | Alguém novo evolui uma torre sozinho na fase 1 |
 | 41 | Placar entre amigos | A fazer | Média | Co-op | Depende do backend |
+| 42 | O cerco em dupla: regras e equilíbrio | Validar | Alta | Co-op | Robôs em dupla vencem tanto quanto jogando só |
+| 43 | O cerco em dupla: tela e controles | A fazer | Alta | Co-op | Duas pessoas terminam a fase 1 juntas |
