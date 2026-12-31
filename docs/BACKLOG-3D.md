@@ -47,4 +47,5 @@ Cópia da planilha "Overhead: backlog". Em **Validar**, está pronto e espera al
 | 41 | Placar entre amigos | A fazer | Média | Co-op | Depende do backend |
 | 42 | O cerco em dupla: regras e equilíbrio | Validar | Alta | Co-op | Robôs em dupla vencem tanto quanto jogando só |
 | 43 | O cerco em dupla: tela dividida no computador, com controle | Validar | Alta | Co-op | Duas pessoas terminam a fase 1 juntas |
-| 44 | O cerco em dupla: cada um no seu aparelho | A fazer | Média | Co-op | Tablet e PC na mesma partida |
+| 44 | O cerco online: sala para até 4, cada um no seu aparelho | Validar | Alta | Co-op | Tablet e PC terminam uma partida juntos, pelo artefato |
+| 45 | O cerco online fora do Claude (GitHub Pages) | A fazer | Média | Co-op | Depende de servidor próprio |

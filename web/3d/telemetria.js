@@ -1,6 +1,6 @@
 // Registro das partidas do cerco: um documento por partida, com um bloco por onda. Sem nome nem dado pessoal.
 // No artefato, grava no banco da página (só para quem pode gravar). Fora dele, o jogador copia o resumo.
-export const VERSAO = 'cerco-7';
+export const VERSAO = 'cerco-8';
 const r1 = v => Math.round(v * 10) / 10;
 let db = null, pronto = false; const espera = new Set();
 export const liga = (async () => { try { db = await window.claude?.use?.('db') || null; } catch { db = null; } pronto = true; return db; })();

@@ -50,5 +50,7 @@ Autores do Overhead: Francisco Castro, Carlos Matheus e Luiz Henrique. Músicas 
 - `node tools/3d/cerco_robo.mjs 40`: robôs do cerco.
 - Dupla: `novo(fase, true)` cria dois bruxos (`g.hs`) que dividem almas e torres. Troque quem age com `vez(g, i)` e passe uma lista de comandos para `passo`.
 - Tela da dupla: dividida ao meio, só no computador (dois controles, ou um controle e teclado com mouse). Em `cerco.js`, `vira(i)` troca o jogador da vez: interface, câmera e estado são de cada um. Acontecimento com `quem` aparece só para o dono; sem `quem`, para os dois.
+- Online (`cerco-rede.js`): usa a capacidade `room` do artefato, então só funciona dentro do Claude, para quem tem acesso à página. Quem cria a sala roda as regras (`Anfitriao`) e manda o estado por presença, 12 vezes por segundo, em até 4 KB. Quem entra (`Visita`) anda e atira na hora, na própria tela, e manda posição e ações. No GitHub Pages o botão Online não aparece.
+- Teste da rede sem navegador: `node tools/3d/cerco_rede_teste.mjs`.
 - Na dupla (`DUPLA` em `cerco-sim.js`) vem mais gente, com mais vida, e um portão a mais é atacado ao mesmo tempo. No máximo 60 inimigos ficam na tela; o resto espera na vila. Quem fica 4 s sem mexer em nada não serve de isca.
 - `telemetria.js`: registra cada partida, onda por onda, sem nome. No artefato grava em `partidas/<id>`; quem abre o artefato logado também pode ler. Onde não há banco (Pages ou link público), a tela de fim tem "Copiar resumo".
