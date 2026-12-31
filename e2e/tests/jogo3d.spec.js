@@ -1,5 +1,6 @@
 // Overhead 3D no navegador: aula, enquadramento, botões, música e dupla. As regras são testadas à parte, em tools/3d/teste.mjs.
 import { test, expect } from "@playwright/test";
+import { ligaSala } from "../apoio/sala_falsa.js";
 
 test.use({ launchOptions: { executablePath: process.env.CHROMIUM || undefined, args: ["--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--autoplay-policy=no-user-gesture-required"] } });
 
@@ -207,4 +208,37 @@ test("o cerco em dupla: dois controles, cada um na sua metade da tela", async ({
   await page.click("#p4");
   expect(await page.evaluate(() => [__cerco.modo, __cerco.dupla])).toEqual(["capa", false]);
   expect(erros).toEqual([]);
+});
+
+test("o cerco online: criar sala, entrar e jogar na mesma partida", async ({ browser, isMobile, baseURL }) => {
+  test.skip(isMobile, "uma vez basta: são duas páginas abertas");
+  const ctx = await browser.newContext({ baseURL }), erros = [];
+  await ligaSala(ctx);
+  if (process.env.THREE_LOCAL) await ctx.route("**/three@0.170.0/**", (r) => r.fulfill({ path: process.env.THREE_LOCAL }));
+  await ctx.route("**/fonts.g*/**", (r) => r.abort());
+  const abreOnline = async (nome) => {
+    const p = await ctx.newPage();
+    p.on("pageerror", (e) => erros.push(e.message));
+    await p.addInitScript(() => { window.__cego = 1; });
+    await p.goto("/3d/cerco.html?nome=" + nome);
+    await expect(p.locator("#jogarO")).toBeVisible({ timeout: 60_000 });
+    await p.click("#jogarO");
+    return p;
+  };
+  const a = await abreOnline("Bia");
+  await a.click("#s1");
+  await expect(a.locator("#fc h2")).toHaveText(/Sala \d{4}/);
+  const b = await abreOnline("Leo");
+  await b.locator(".sala", { hasText: "Sala de Bia" }).click();
+  await expect(a.locator("#o1")).toBeEnabled();
+  await a.click("#o1");
+  await b.waitForFunction(() => __cerco.modo === "jogo" && __cerco.on.eu === 1);
+  await b.evaluate(() => { const J = __cerco; J.agir("salta", J.S.lugares(J.g)[0]); });
+  await b.waitForFunction(() => __cerco.g.h.em?.lugar === 0);
+  await b.evaluate(() => __cerco.agir("ergue", 0));
+  await a.waitForFunction(() => __cerco.g.torres[0]?.lugar === 0 && __cerco.g.hs[1].em?.lugar === 0);
+  await a.close();
+  await expect(b.locator("#fc")).toContainText("fechou a sala", { timeout: 20_000 });
+  expect(erros).toEqual([]);
+  await ctx.close();
 });

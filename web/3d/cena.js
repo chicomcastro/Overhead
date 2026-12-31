@@ -3,7 +3,7 @@ import * as T from 'three';
 import * as S from './sim.js';
 export const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
 export const COR = { trevas: '#c07bff', gelo: '#7fd0ff', fogo: '#ff5a36', veneno: '#8dff5a', mao: '#dfe8f2', raio: '#ffe45a', umbra: '#b58cff', boreal: '#9fe4ff', ignea: '#ffab4a' };
-export const JOG = ['#ffd76a', '#7dffcf'];
+export const JOG = ['#ffd76a', '#7dffcf', '#ff9ad8', '#ffab6a'];
 export const TEMA = {
   reino: { ceu: '#5a4048', nev: [46, 105], sol: '#ffcf94', forca: 3.3, hemi: ['#ffe2bd', '#7a7050', 2.3], chao: [74, 36, 27], cam: [19, 52, 58], arv: {}, monte: {}, moita: '#5f6d2c', ar: ['#ffe9a8', .25] },
   floresta: { ceu: '#2c4a45', nev: [34, 84], sol: '#d9f2b0', forca: 2.4, hemi: ['#bfe6d0', '#3c4a52', 2.1], chao: [128, 26, 19], cam: [32, 27, 41], arv: { 'Material.001': '#2f7a4a', Material: '#5a4048', 'Material.004': '#3f5f8a', 'Material.006': '#8a9a3c', 'Material.003': '#3f8a3c', 'Material.007': '#7a4f9a', 'Material.002': '#5a8a5a', 'Material.005': '#8a4f7a' }, monte: { MountainSnow: '#6f9a86' }, moita: '#2f5a38', ar: ['#d8ff8a', .7] },
@@ -66,7 +66,7 @@ export function efeitos(dt, foco) {
 }
 
 // ---------- bruxos
-const ROUPA = { umbra: [{ Robe: '#3a1470' }, { Eye: '#ffd23a' }, { Ball: '#ff4030' }], boreal: [{ Robe: '#1f6a9a' }, { Hat: '#e4f6ff', Eye: '#7fe8ff' }, { Ball: '#7fe0ff' }], ignea: [{ Robe: '#8a1a22' }, { Hat: '#ff9a30', Eye: '#fff07a' }, { Ball: '#ffcf3a' }] };
+const ROUPA = { umbra: [{ Robe: '#3a1470' }, { Eye: '#ffd23a' }, { Ball: '#ff4030' }], boreal: [{ Robe: '#1f6a9a' }, { Hat: '#e4f6ff', Eye: '#7fe8ff' }, { Ball: '#7fe0ff' }], ignea: [{ Robe: '#8a1a22' }, { Hat: '#ff9a30', Eye: '#fff07a' }, { Ball: '#ffcf3a' }], veneno: [{ Robe: '#1f6a3a' }, { Hat: '#d8ff9a', Eye: '#f4ff7a' }, { Ball: '#8dff5a' }] };
 export function bruxo(tipo, jog) { const r = ROUPA[tipo], o = new T.Group(); o.corpo = new T.Mesh(geo('bruxo', r[0]), mat); o.cabeca = new T.Mesh(geo('cabeca', r[1]), mat); o.cajado = new T.Mesh(geo('cajado', r[2]), mat); o.add(o.corpo, o.cabeca, o.cajado); o.children.forEach(m => m.castShadow = true); if (jog != null) { const a = new T.Mesh(new T.ConeGeometry(.2, .34, 4), plano(JOG[jog], 1, { toneMapped: false, fog: false })); a.rotation.x = Math.PI; a.position.y = 2.25; o.add(a); o.seta = a; } o.t = Math.random() * 9; return o; }
 export function animaBruxo(o, dt, golpe, olhar) { o.t += dt; const t = o.t; o.corpo.rotation.x = golpe * .12; o.corpo.rotation.z = Math.sin(t * 1.1) * .025; o.cabeca.rotation.set(golpe * .1 + Math.sin(t * 1.6) * .03, olhar * .3, Math.sin(t * 1.1 - .4) * .05); o.cajado.rotation.x = -golpe * .55; o.cajado.position.y = Math.sin(t * 2 - .6) * .04 + golpe * .15; if (o.seta) { o.seta.rotation.y = t * 1.5; o.seta.position.y = 2.25 + Math.sin(t * 3) * .07; } }
 
