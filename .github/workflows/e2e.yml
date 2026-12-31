@@ -90,27 +90,36 @@ jobs:
           # save screenshots before switching branches
           cp -r "$SS_DIR" /tmp/ci-screenshots
 
-          # create orphan ci-assets branch if it doesn't exist
-          git fetch origin ci-assets --depth=1 2>/dev/null || true
-          if git rev-parse --verify origin/ci-assets >/dev/null 2>&1; then
-            git checkout ci-assets
-          else
-            git checkout --orphan ci-assets
-            git rm -rf . 2>/dev/null || true
-            echo "# CI Evidence Assets" > README.md
-            git add README.md
-            git commit -m "init ci-assets branch"
+          # Duas rodadas podem gravar ao mesmo tempo, e o GitHub recusa a segunda.
+          # Cada tentativa parte do ci-assets mais novo. As fotos são só evidência:
+          # se nenhuma tentativa der certo, avisa e não reprova os testes.
+          ok=false
+          for i in 1 2 3 4 5; do
+            if git fetch --depth=1 origin +ci-assets:refs/remotes/origin/ci-assets 2>/dev/null; then
+              git checkout -q -f -B ci-assets origin/ci-assets
+            elif [ "$i" = 1 ]; then
+              git checkout -q --orphan ci-assets
+              git rm -rfq . 2>/dev/null || true
+              echo "# CI Evidence Assets" > README.md
+              git add README.md
+            fi
+
+            # copy screenshots into sha-named dir
+            mkdir -p "$SHORT"
+            cp /tmp/ci-screenshots/*.png "$SHORT/" 2>/dev/null || true
+            git add "$SHORT"
+            git commit -q -m "screenshots: $SHORT" --allow-empty
+            if git push origin ci-assets; then ok=true; break; fi
+            echo "Gravação recusada (tentativa $i de 5)"
+            sleep $((RANDOM % 5 + i * 2))
+          done
+          if [ "$ok" != true ]; then
+            echo "::warning::As fotos não foram para o ci-assets. Estão no artifact e2e-evidence desta rodada."
+            echo "HAS_SCREENSHOTS=false" >> "$GITHUB_ENV"
           fi
 
-          # copy screenshots into sha-named dir
-          mkdir -p "$SHORT"
-          cp /tmp/ci-screenshots/*.png "$SHORT/" 2>/dev/null || true
-          git add "$SHORT"
-          git commit -m "screenshots: $SHORT" --allow-empty
-          git push origin ci-assets
-
           # back to original ref
-          git checkout - 2>/dev/null || true
+          git checkout -q -f "$GITHUB_SHA" 2>/dev/null || true
 
       - name: Post sticky comment on PR
         if: github.event_name == 'pull_request' && always()
